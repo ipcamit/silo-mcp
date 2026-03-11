@@ -1,0 +1,61 @@
+{
+  "default_profile": "local",
+  "default_agent": "claude",
+  "profiles": {
+    "local": {
+      "mode": "docker",
+      "image": "silo-mcp-env:latest",
+      "dockerfile": "",
+      "container_name": "silo-mcp-default",
+      "mounts": [],
+      "env": {}
+    },
+    "remote-dev": {
+      "mode": "ssh",
+      "host": "dev.example.com",
+      "user": "root",
+      "port": 22,
+      "key_path": "~/.ssh/id_ed25519",
+      "docker_image": "silo-mcp-env:latest",
+      "container_name": "silo-mcp-remote",
+      "env": {}
+    }
+  },
+  "agents": {
+    "claude": {
+      "command": "claude",
+      "args": ["-p", "--output-format", "json", "--max-turns", "50", "--permission-mode", "auto"],
+      "auth_dirs": [
+        "~/.claude"
+      ],
+      "cache_dirs": [
+        "~/.cache/claude"
+      ],
+      "env_keys": ["ANTHROPIC_API_KEY"]
+    },
+    "opencode": {
+      "command": "opencode",
+      "args": [],
+      "auth_dirs": [
+        "~/.opencode",
+        "~/.config/opencode"
+      ],
+      "cache_dirs": [
+        "~/.cache/opencode"
+      ],
+      "env_keys": ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
+    }
+  },
+  "sync": {
+    "default_excludes": [
+      ".git",
+      "node_modules",
+      "__pycache__",
+      ".venv",
+      "vendor",
+      ".DS_Store",
+      ".idea",
+      ".vscode"
+    ]
+  }
+}
